@@ -20,4 +20,8 @@ I learned:
 - using generators
 - creating basic scales and axes.
 
+![course part 1](https://github.com/lennartdeknikker/functional-programming/blob/master/wiki-resources/lynda%20screenshots/Screenshot_1.jpg)
+![course part 2](https://github.com/lennartdeknikker/functional-programming/blob/master/wiki-resources/lynda%20screenshots/Screenshot_2.jpg)
+![course part 3](https://github.com/lennartdeknikker/functional-programming/blob/master/wiki-resources/lynda%20screenshots/Screenshot_3.jpg)
+
 Next steps in the course are on importing data into D3, more advanced graphics, interactivity and picking the right graphics. I'll stop doing the tutorial for now though, since at this moment, it's more important to come up with a concept, create a boilerplate for the application, write SPARQL queries to get the needed data and transform/prepare the data for using it with D3. Those are steps I need to take first.
