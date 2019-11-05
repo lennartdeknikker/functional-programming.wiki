@@ -25,3 +25,61 @@ I learned:
 ![course part 3](https://github.com/lennartdeknikker/functional-programming/blob/master/wiki-resources/lynda%20screenshots/Screenshot_3.jpg)
 
 Next steps in the course are on importing data into D3, more advanced graphics, interactivity and picking the right graphics. I'll stop doing the tutorial for now though, since at this moment, it's more important to come up with a concept, create a boilerplate for the application, write SPARQL queries to get the needed data and transform/prepare the data for using it with D3. Those are steps I need to take first.
+
+# Day 2 - Tuesday, november 5th
+This day I spent a lot of time working on my concept. I started out exploring data about ancestor statues since I also focused on that for Frontend Applications. To find more data about those and think about the possibilities I wrote the query below, exploring the SPARQL options provided by Ivo.
+```
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX edm: <http://www.europeana.eu/schemas/edm/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX hdlh: <https://hdl.handle.net/20.500.11840/termmaster>
+PREFIX wgs84: <http://www.w3.org/2003/01/geo/wgs84_pos#>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX gn: <http://www.geonames.org/ontology#> 
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?identifier 
+(SAMPLE(?relatedName) AS ?relatedSample)
+(SAMPLE(?extent) AS ?extentSample)
+(SAMPLE(?subjectName) AS ?subjectSample)
+(SAMPLE(?mediumName) AS ?mediumSample)
+(SAMPLE(?description) AS ?descriptionSample)
+(SAMPLE(?placeName) AS ?placeNameSample)
+(SAMPLE(?title) AS ?titleSample)
+(SAMPLE(?depiction) AS ?depictionSample) 
+WHERE {
+   	<https://hdl.handle.net/20.500.11840/termmaster7745> skos:narrower* ?place .
+   	?place skos:prefLabel ?placeName .
+
+  VALUES ?type { "Voorouderbeelden" "Voorouderbeeld" "voorouderbeelden" "voorouderbeeld" }
+  
+  	?cho dct:spatial ?place ;
+         dc:type ?type ;
+         dc:title ?title ;
+         dc:description ?description ;
+         dct:medium ?medium ;
+         foaf:depiction ?depiction ;
+         dct:extent ?extent ;
+         dc:subject ?subject; 
+         edm:isRelatedTo ?related ;
+         dc:identifier ?identifier .
+  	?medium skos:prefLabel ?mediumName .
+    ?subject skos:prefLabel ?subjectName .
+    ?related skos:prefLabel ?relatedName .
+}
+GROUP BY ?identifier
+```
+By running this query, using "dc:identifier" to filter out double objects, I found out there are just 45 different ancestor statues. Since we will be able to use geolocations later this week, I wanted to show these objects on a map depending on their origin, resulting in this first sketch:
+
+![first sketch](https://github.com/lennartdeknikker/functional-programming/blob/master/wiki-resources/sketches/sketch%201.jpeg)
+
+45 objects are not that much to show data about. I didn't really see a way to add other data to come up with interesting visualisations on this subject, so I went looking for different Indonesian objects. I found out there's about 600 paintings depicting Indonesian locations. I thought it would be more interesting to show those on a map, to give a painted view on certain Indonesian islands. There's also a lot of possibilities of adding external data like where Indonesian painters lived or locations where the creation of Indonesian art centered.
+
+Ultimately I want to create an interactive map showing the origins of certain Indonesian objects. I'll focus on paintings to start, but I'll try and make it modular so it will work on different types of items too. Depending on our time schedule I might add a slider to change the time span of the shown paintings and I want to save space for adding other visualisations on the chosen objects properties.
+
+I presented this idea to our client's representative. He made a side note that the origin location of most paintings is the location the painting depicts rather than the location it's from. I might be able to find out the latter by adding data on the painters to my dataset. For now I can continue working on my SPARQL queries to get usable data and make more sketches on the concept. Tomorrow I'll hopefully be able to make a start on actually building the application.
+
+We also had some lectures today about the basic concept of functional programming, pure functions, anonymous functions, higher order functions and methods + objects.
