@@ -83,3 +83,6 @@ Ultimately I want to create an interactive map showing the origins of certain In
 I presented this idea to our client's representative. He made a side note that the origin location of most paintings is the location the painting depicts rather than the location it's from. I might be able to find out the latter by adding data on the painters to my dataset. For now I can continue working on my SPARQL queries to get usable data and make more sketches on the concept. Tomorrow I'll hopefully be able to make a start on actually building the application.
 
 We also had some lectures today about the basic concept of functional programming, pure functions, anonymous functions, higher order functions and methods + objects.
+
+## Necessary data
+The next question is: What data do I need to work out my concept:
