@@ -86,3 +86,48 @@ We also had some lectures today about the basic concept of functional programmin
 
 ## Necessary data
 The next question is: What data do I need to work out my concept:
+
+# Day 3 - Wednesday, november 6th
+Today I started on a few [tutorial videos by Wes Bos](https://www.youtube.com/results?search_query=%23JavaScript30). I did the ones on Array Cardio and a few others that seemed interesting to me. I'll probably complete the other videos some other time, since I learned a lot already by just watching the first 7. For now, what I learned should be enough to work on the assignment to transform some data ourselves.
+
+An example for the assignment showed transforming data from the questionnaire, but I don't see the point of putting any more effort in transforming that data since we won't be using it any time soon. That's why I started by finding some query data that would be helpful to transform. I chose to transform the extent data for ancestor statues, since that data differs a lot in format between statues. If I write a script to transform that data, I might be able to use it in my visualisation later on. 
+ 
+This query gives back all id's and sizes of the ancestor statues:
+```
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX edm: <http://www.europeana.eu/schemas/edm/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX hdlh: <https://hdl.handle.net/20.500.11840/termmaster>
+PREFIX wgs84: <http://www.w3.org/2003/01/geo/wgs84_pos#>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX gn: <http://www.geonames.org/ontology#> 
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?identifier 
+(SAMPLE(?extent) AS ?extentSample)
+WHERE {
+   	<https://hdl.handle.net/20.500.11840/termmaster7745> skos:narrower* ?place .
+   	?place skos:prefLabel ?placeName .
+
+  VALUES ?type { "Voorouderbeelden" "Voorouderbeeld" "voorouderbeelden" "voorouderbeeld" }
+  
+  	?cho dct:spatial ?place ;
+         dc:type ?type ;
+         dc:title ?title ;
+         dc:description ?description ;
+         dct:medium ?medium ;
+         foaf:depiction ?depiction ;
+         dct:extent ?extent ;
+         dc:subject ?subject; 
+         edm:isRelatedTo ?related ;
+         dc:identifier ?identifier .
+  	?medium skos:prefLabel ?mediumName .
+    ?subject skos:prefLabel ?subjectName .
+    ?related skos:prefLabel ?relatedName .
+}
+GROUP BY ?identifier
+```
+
