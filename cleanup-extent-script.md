@@ -1,3 +1,6 @@
+I worked out the script below to process extent data.
+
+Check out [the repository](https://github.com/lennartdeknikker/extent-preprocessor) for instructions on how to use the script.
 ```
 const fs = require('fs')
 
