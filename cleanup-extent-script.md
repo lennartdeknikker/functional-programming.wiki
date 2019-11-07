@@ -2,68 +2,133 @@ I worked out the script below to process extent data.
 
 Check out [the repository](https://github.com/lennartdeknikker/extent-preprocessor) for instructions on how to use the script.
 ```
-const fs = require('fs')
+const fs = require('fs');
 
 // input and output definitions
-const outputFileName = 'output/jsonData'
+const outputFileName = 'output/jsonData';
 const rawData = JSON.parse(fs.readFileSync('./input/rawData.json', 'utf8'));
 const bindings = rawData.results.bindings;
 
+// string manipulation functions
+const removeTextBetweenBrackets = x => x.replace(/ *\([^)]*\) */g, '');
+const deleteUnitNotationFrom = oldValue => oldValue.replace('cm','');
+const stringToNumber = x => Number(x.trim());
+
 let dataArray = [];
 
-// Push all relevant data in an array of objects 
-// with identifier and extent as properties
+// Pushes all relevant data in an array of objects 
+// with the necessary new properties
 bindings.forEach(result => {
     let newObject = {
         identifier: result.identifier.value,
-        extent: result.extentSample.value
+        extent: {
+            oldValue: result.extentSample.value,
+            size: {
+                length: null,
+                width: null,
+                height: null,
+                unit: 'cm'
+            },
+            weight: {
+                value: null,
+                unit: ''
+            },
+            exact: true
+        } 
     } 
     dataArray.push(newObject);
 });
 
 // Loop over all objects
 dataArray.forEach(entry => {
-    let precise = true;
-    // remove text between brackets
-    entry.extent = entry.extent.replace(/ *\([^)]*\) */g, '');
-    // remove text after semicolons
-    if (entry.extent.includes(';')) {
-        let semicolonPosition = entry.extent.indexOf(';')
-        entry.extent = entry.extent.substring(0, semicolonPosition);
-    }
-    // remove measuring units, since it's all in cm's
-    if (entry.extent.includes('cm')) {
-        entry.extent = entry.extent.replace('cm','');
-    }
-    // replace 'circa' as identifier of possible divergence
-    // with a 'precise' property on extent.
-    if (entry.extent.includes('circa')) {
-        entry.extent = entry.extent.replace('circa','');
-        precise = false;
-    }
-    // replace stupid alternative x-characters
-    if (entry.extent.includes('×')) {
-        while (entry.extent.includes('×')) {
-        entry.extent = entry.extent.replace('×', 'x');
-        }
-    }
-    
-    // split length, width and height in different properties.
-    [length = '', width = '', height = ''] = entry.extent.split('x');
 
-    // redefine extent
-    entry.extent = {
-        length: length.trim(),
-        width: width.trim(),
-        height: height.trim(),
-        precise: precise
+    // removes redundant data from the old values.
+    entry.extent.oldValue = removeTextBetweenBrackets(entry.extent.oldValue);
+
+    // tests for weight data and stores those in different properties.
+    if (entry.extent.oldValue.includes(';')) {
+        entry.extent = subtractWeightFrom(entry.extent);
     }
+    // tests for measuring units and removes those, since it's all in cm anyway.
+    if (entry.extent.oldValue.includes('cm')) {
+        entry.extent.oldValue = deleteUnitNotationFrom(entry.extent.oldValue);
+    }
+    // tests for circa as identifier of possible divergence and
+    // replaces 'circa' with a false 'exact' property on extent.
+    if (entry.extent.oldValue.includes('circa')) {
+        subtractPrecisionFrom(entry.extent);
+    }
+    // tests for stupid alternative x-characters and replaces those with 'x's
+    if (entry.extent.oldValue.includes('×')) {
+        entry.extent.oldValue = normalizeXCharactersIn(entry.extent.oldValue);
+    }
+    // tests for ','s and replaces those with '.'s
+    if (entry.extent.oldValue.includes(',')) {
+        entry.extent.oldValue = replaceCommasIn(entry.extent.oldValue)
+    }
+    // splits length, width and height in different properties.
+    subtractSizeValuesFrom(entry.extent);
+
+    // removes the old values.
+    delete entry.extent.oldValue;
+
 });
 
-// write file to output folder
+// writes the file to output folder.
 writeDataFile(dataArray);
 
+// subtracts weight data from the old value and stores them in weight properties.
+function subtractWeightFrom(extent) {
+    let newExtent = extent;
+    const semicolonPosition = extent.oldValue.indexOf(';')
+    const weightText = extent.oldValue.substring(semicolonPosition+1, extent.length);
+    const remainingText = extent.oldValue.substring(0, semicolonPosition);
+    const weightNumber = weightText.replace(/[^0-9\.]+/g, "");
+    const weightUnit = weightText.replace(/\d+/g,'');
+    newExtent.oldValue = remainingText;
+    newExtent.weight.value = weightNumber;
+    newExtent.weight.unit = weightUnit;
+    return newExtent;
+}
+
+// changes exact property to false when the old value says 'circa'.
+function subtractPrecisionFrom(extent) {
+    let newExtent = extent;
+    newExtent.exact = false;
+    newExtent.oldValue = extent.oldValue.replace('circa','');
+    return newExtent;
+}
+
+// changes strange alternative x-characters to normal 'x's
+function normalizeXCharactersIn(oldValue) {
+    let newValue = oldValue;    
+    while (newValue.includes('×')) {
+        newValue = newValue.replace('×', 'x');
+    }
+    return newValue;
+}
+
+// replaces commas in old numeric values to '.'s, so those values can be transformed to numbers.
+function replaceCommasIn(oldValue) {
+    let newValue = oldValue;
+    while (newValue.includes(',')) {
+        newValue = newValue.replace(',', '.');
+    }
+    return newValue;
+}
+
+// subtracts the size values from the old value and splits them in different properties.
+function subtractSizeValuesFrom(extent) {
+let newExtent = extent;
+[length = '', width = '', height = ''] = extent.oldValue.split('x');
+newExtent.size.length = stringToNumber(length);
+newExtent.size.width = stringToNumber(width);
+newExtent.size.height = stringToNumber(height);
+return newExtent;
+}
+
 // copied from: https://github.com/Razpudding/preprocessing-survey/blob/master/preprocessing.js
+// writes the transformed array to a .json file.
 function writeDataFile(data, fileIndex = 0)
 {
 	fs.writeFile(outputFileName +'_'+ fileIndex +'.json',
