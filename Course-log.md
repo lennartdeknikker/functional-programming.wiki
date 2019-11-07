@@ -131,3 +131,6 @@ WHERE {
 GROUP BY ?identifier
 ```
 To process the .json formatted result I wrote a script that transforms the extent properties to a universal format. The script imports the data, removes brackets, splits the data in width, height, length, weight and precision and exports those properties in a universal format linked to the object id's. Check [this repository](https://github.com/lennartdeknikker/extent-preprocessor) to view the code and instructions on how to use it.
+
+# Day 4 - Wednesday, november 6th
+Today I showed my script to Laurens. He gave me some instructions on making it better. I split all transformations up into different reusable functions, changed the output format and updated my annotations. Previously, the metric units were part of the output values. Those are now stored in seperate properties and the weight and dimensions are split up in different objects.
