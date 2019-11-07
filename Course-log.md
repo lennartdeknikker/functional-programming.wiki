@@ -134,3 +134,10 @@ To process the .json formatted result I wrote a script that transforms the exten
 
 # Day 4 - Wednesday, november 6th
 Today I showed my script to Laurens. He gave me some instructions on making it better. I split all transformations up into different reusable functions, changed the output format and updated my annotations. Previously, the metric units were part of the output values. Those are now stored in seperate properties and the weight and dimensions are split up in different objects.
+
+Furthermore, I worked on my documentation about functional programming and spent some time working on my concept. I decided that it's easier to work with the extent data since I wrote the script that transforms that data to usable .json. I made this first sketch to get an idea of how I'd like to visualize it. In all the examples on d3, I couldn't find anything that similar, but I think I can manage to make something like this by myself.
+
+![sketch 2](https://github.com/lennartdeknikker/functional-programming/blob/master/wiki-resources/sketches/sketch%202.jpeg)
+
+
+ 
