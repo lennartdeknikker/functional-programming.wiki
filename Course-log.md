@@ -132,12 +132,16 @@ GROUP BY ?identifier
 ```
 To process the .json formatted result I wrote a script that transforms the extent properties to a universal format. The script imports the data, removes brackets, splits the data in width, height, length, weight and precision and exports those properties in a universal format linked to the object id's. Check [this repository](https://github.com/lennartdeknikker/extent-preprocessor) to view the code and instructions on how to use it.
 
-# Day 4 - Wednesday, november 6th
+# Day 4 - thursday, november 7th
 Today I showed my script to Laurens. He gave me some instructions on making it better. I split all transformations up into different reusable functions, changed the output format and updated my annotations. Previously, the metric units were part of the output values. Those are now stored in seperate properties and the weight and dimensions are split up in different objects.
 
 Furthermore, I worked on my documentation about functional programming and spent some time working on my concept. I decided that it's easier to work with the extent data since I wrote the script that transforms that data to usable .json. I made this first sketch to get an idea of how I'd like to visualize it. In all the examples on d3, I couldn't find anything that similar, but I think I can manage to make something like this by myself.
 
 ![sketch 2](https://github.com/lennartdeknikker/functional-programming/blob/master/wiki-resources/sketches/sketch%202.jpeg)
+
+# Day 5 - Thursday, november 8th
+Today I worked on my wiki. I finished my page on functional programming. By doing research I came across the book Advanced Javascript by Zachary Shute. This recently published book gives a lot of in depth information on functional programming in JavaScript. I downloaded the book for further reading. 
+
 
 
  
