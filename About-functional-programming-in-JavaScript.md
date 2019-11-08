@@ -15,6 +15,8 @@ Sitepoint gives says the following about pure functions:
 > When a function performs any other “action”, apart from calculating its return value, the function is impure. It follows that a function which calls an impure function is impure as well. Impurity is contagious. (4)
 
 ## Avoiding shared state
+Zachary Shute gives a lot of in depth information on JavaScript in his book Advanced JavaScript. On avoiding shared states in functional programming he wrote:
+
 > A shared state is any variable, object, or memory space that exists in a shared scope. Any non-constant variable used by multiple separate scopes, including the global scope and closure scopes, is considered to be in a shared state. In functional programming, shared states should be avoided. A shared state prevents a function from being pure. When the shared state rule is violated and the program modifies a variable, a side effect is created. In OOP, shared states are often passed around as objects. OOP functions may modify the shared state. This is very much against functional programming rules.(5)
 
 ## Mutable data
