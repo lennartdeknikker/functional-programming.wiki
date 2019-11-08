@@ -142,6 +142,67 @@ Furthermore, I worked on my documentation about functional programming and spent
 # Day 5 - Thursday, november 8th
 Today I worked on my wiki. I finished my page on functional programming. By doing research I came across the book Advanced Javascript by Zachary Shute. This recently published book gives a lot of in depth information on functional programming in JavaScript. I downloaded the book for further reading. 
 
+The conclusion of my talk with Danny today was that I need to spend more time on my concept. I decided to combine my two sketches. I'll take the map from the first sketch and add the axis showing the size of objects as an extra visualisation when any object on the map is clicked.
 
+<< add new sketch >>
 
- 
+The first step to take is writing SPARQL queries to get the objects location data. Marissa passed me her query to start with: 
+```
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX edm: <http://www.europeana.eu/schemas/edm/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX hdlh: <https://hdl.handle.net/20.500.11840/termmaster>
+PREFIX wgs84: <http://www.w3.org/2003/01/geo/wgs84_pos#>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX gn: <http://www.geonames.org/ontology#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT (SAMPLE(?cho) AS ?choSample) ?place ?placeName ?type ?imageLink ?lat ?long WHERE {
+   <https://hdl.handle.net/20.500.11840/termmaster6813> skos:narrower* ?place .
+   ?place skos:prefLabel ?placeName .
+   <https://hdl.handle.net/20.500.11840/termmaster13201> skos:narrower* ?type .
+   ?type skos:prefLabel ?typeName .
+   ?cho dct:spatial ?place ;
+       edm:object ?type ;
+      edm:isShownBy ?imageLink .
+   ?place skos:exactMatch/wgs84:lat ?lat .
+   ?place skos:exactMatch/wgs84:long ?long .
+}
+GROUP BY ?place ?placeName ?type ?imageLink ?lat ?long
+```
+I rewrote this query to get the data I need for the ancestor statues. I added the identifier and extent variables and removed some other properties I don't need. 
+```
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX edm: <http://www.europeana.eu/schemas/edm/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX hdlh: <https://hdl.handle.net/20.500.11840/termmaster>
+PREFIX wgs84: <http://www.w3.org/2003/01/geo/wgs84_pos#>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX gn: <http://www.geonames.org/ontology#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT (SAMPLE(?identifier) AS ?identifierSample) ?placeName ?imageLink ?extent ?lat ?long WHERE {
+   <https://hdl.handle.net/20.500.11840/termmaster7745> skos:narrower* ?place .
+   	?place skos:prefLabel ?placeName .
+   VALUES ?type { "Voorouderbeelden" "Voorouderbeeld" "voorouderbeelden" "voorouderbeeld" }
+   ?cho dct:spatial ?place ;
+       dc:type ?type ;
+       dc:identifier ?identifier ;
+       dct:extent ?extent ;
+      edm:isShownBy ?imageLink .
+   ?place skos:exactMatch/wgs84:lat ?lat .
+   ?place skos:exactMatch/wgs84:long ?long .
+}
+GROUP BY ?identifier ?place ?placeName ?type ?imageLink ?lat ?long ?extent
+```
+By writing my query this way, I found out there are way more results than I anticipated. The script I wrote to transform the extent data needs to be modified now, since there are a lot more edge cases in these results. That's kind of a setback. I'll start my visualisation on the geoData and work out the script for the extent data if there's more time. Sadly, this means I'll have to spend some time on this in the weekend. To start off and see what we're dealing with, I plotted the data on a map.
+![statues on the map](https://github.com/lennartdeknikker/functional-programming/blob/master/wiki-resources/screenshots/map%201.jpg)
+[Google MyMaps](https://drive.google.com/open?id=1UCCw1ljw5iDoxLPVWeg4sjDJzeNRv3Ow&usp=sharing)
