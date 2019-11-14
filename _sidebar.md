@@ -1,10 +1,10 @@
 # Documentation
 * [Home][home]
+* [About Functional Programming][About Functional Programming]
 * [Concept][concept]
 * [Data and SPARQL queries][Data and SPARQL queries]
 * [Cleanup Extent Script][Cleanup Extent Script]
 * [Course Log][Course Log]
-* [About Functional Programming][About Functional Programming]
 
 [home]: https://github.com/lennartdeknikker/functional-programming/wiki
 [concept]: https://github.com/lennartdeknikker/functional-programming/wiki/Concept
