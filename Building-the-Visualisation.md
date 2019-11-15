@@ -1,4 +1,5 @@
 # Rendering the map
+## Getting the data
 To start, I need to get the data I need from the endpoint. I started defining both the endpoint and the query and stored those in two `const` variables at the top of my script.:
 ```js
 const endpoint = "https://api.data.netwerkdigitaalerfgoed.nl/datasets/ivo/NMVW/services/NMVW-29/sparql";
@@ -49,6 +50,7 @@ const settings = {
   },
 ...
 ```
+## Adapting the example to show Indonesia
 For the next steps I learned a lot from [Ivan-ha's map of hongkong](https://github.com/ivan-ha/d3-hk-map). I cloned his repository and started off trying to load a map of Indonesia instead of the map he used to show Hong Kong. First off I used a [.geojson from Highmaps](https://code.highcharts.com/mapdata/). After hours of changing settings to make this code work with this map, I figured it might be easier to look for another .geojson since this one appeared to already be hardcoded to a strange kind of projection which was hard to work with. I found another .geojson which worked like a charm after just changing a few projection settings:
 ```js
 const projection = d3
@@ -84,6 +86,7 @@ d3.json(geoJson)
 .then(mapData => renderMap(mapData))
 }
 ```
+## Adding zoom functionality
 Next up, I wanted to add zoom functionality. I inserted the part of code responsible for that from the example. D3 has some great functions to do that, but I needed to tweak the ones used in the example. I changed the scaleExtent to use the variable given in the settings object, by rewriting the function like this:
 ```js
 const zoom = d3
@@ -108,6 +111,7 @@ const settings = {
   }
 }
 ```
+## Adding Mouse Over and Click Interaction
 Next I rewrote the mouse over and mouse out functions to change the colors according to the Volkenkunde color scheme:
 ```
 function mouseOverHandler(d, i) {
@@ -131,6 +135,7 @@ function areaClickHandler(d) {
   d3.select(this).attr('fill', '#00aaa0')
 }
 ```
+## Adding Zoom Buttons
 Another functionality that's shown in the example is zooming by clicking on two buttons. At first I didn't see any improvement in adding that functionality, but it might come in handy when showing the application on different devices, so I added the buttons to my html and copied the code responsible for zooming like that from the example. I just needed to make some changes in the zoomSteps, but that was not too hard since the function was already written to have adjustable zoomsteps.:
 ```
 // makes it possible to zoom on click with adjustable steps
@@ -171,6 +176,7 @@ function renderObjects(objects) {
   .on('click', objectClickHandler);
 }
 ```
+## Transforming the data
 Now that the objects are rendered in the map, I wanted to group the statues that are found at the same location and change the circle size to reflect the amount. After some struggling, Laurens showed us an example of using `d3.nest()` which does just that. I copied the code he wrote from the screen and adjusted id to group my data on locations and adding amount as a property like this:
 ```js
 function transformData(source) {
@@ -195,7 +201,7 @@ d3.json(endpoint + "?query=" + encodeURIComponent(query) + "&format=json")
 ```
 Since it's working right away, I'm starting to see the benefits of functional programming.
 
-### adjust datapoint size to zoom level
+## adjusting datapoint size to zoom level
 After testing my application and tweaking the maximal and minimal size of the data points, I decided to write a function to adjust the point sizes according to the zoom level:
 ```js
 function adjustCirclesToZoomLevel(zoomLevel) {
@@ -257,7 +263,7 @@ function renderObjects(objects) {
   adjustCirclesToZoomLevel(1);
 }
 ```
-### Show list of statues
+# Showing a list of objects
 Now there's just one more functionality I want to add, because I think it's not too hard and we're running out of time. I want the user to be able to click the data points and see the corresponding statues listed below. To do that, I added a click handler to each drawn data point:
 ```js
 function renderObjects(objects) {
