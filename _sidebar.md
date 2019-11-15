@@ -1,5 +1,5 @@
 # Documentation
-* [Introduction][home]
+* [Introduction][introduction]
 * [Course Log][Course Log]
 ## Project Info
 * [Concept][concept]
@@ -10,7 +10,7 @@
 * [About Functional Programming][About Functional Programming]
 * [Working with D3][Working with D3]
 
-[home]: https://github.com/lennartdeknikker/functional-programming/wiki
+[introduction]: https://github.com/lennartdeknikker/functional-programming/wiki/Introduction
 [concept]: https://github.com/lennartdeknikker/functional-programming/wiki/Concept
 [Data and SPARQL queries]: https://github.com/lennartdeknikker/functional-programming/wiki/Data-and-SPARQL-queries
 [Cleanup Extent Script]: https://github.com/lennartdeknikker/functional-programming/wiki/cleanup-extent-script
