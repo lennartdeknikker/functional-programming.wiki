@@ -203,5 +203,5 @@ A handy tool, I used sometimes, to start visualisations and try things out is [v
 # Implementing D3 without examples
 Later on, when I tweaked one of the examples to work with my own data, I got some ideas for improvements and new features that would be nice to add. From that moment on, work progressed a bit slower, since it became harder to find the right d3 functions to achieve what I wanted. I did have more fun working out things myself though, because there's more to learn working this way and it's nice to get things working without too much help.
 
-# Aftermath
+## Aftermath
 D3 is an amazing library with an insane amount of functionalities. It takes time to get to know what functions are available, but the documentation is really clear about all functionalities and there's a big community that shares their findings and methods. I'd like to work more often with this library, because when you get the hang of it, it becomes really easy to visualise bigger data sets exactly like you want to.
