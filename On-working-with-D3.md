@@ -4,6 +4,12 @@ The D3 (or D3.js) library is described in it's readme] as:
 
 _source: [D3 Readme](https://github.com/d3/d3)_
 
+## Installation
+The easiest way to use D3 is to include it in your HTML file like this:
+```
+<script src="https://d3js.org/d3.v5.min.js"></script>
+```
+
 # Understanding D3
 I started to work with D3 by looking for a good tutorial. I found one on LinkedIn Learning and used it to learn the basics. I coded along as the videos showed how to make the visualisations below. This helped me a lot in understanding the core concept and the basics of pushing data into svg element properties.
 
@@ -203,5 +209,5 @@ A handy tool, I used sometimes, to start visualisations and try things out is [v
 # Implementing D3 without examples
 Later on, when I tweaked one of the examples to work with my own data, I got some ideas for improvements and new features that would be nice to add. From that moment on, work progressed a bit slower, since it became harder to find the right d3 functions to achieve what I wanted. I did have more fun working out things myself though, because there's more to learn working this way and it's nice to get things working without too much help.
 
-## Aftermath
+## Additional Findings
 D3 is an amazing library with an insane amount of functionalities. It takes time to get to know what functions are available, but the documentation is really clear about all functionalities and there's a big community that shares their findings and methods. I'd like to work more often with this library, because when you get the hang of it, it becomes really easy to visualise bigger data sets exactly like you want to.
