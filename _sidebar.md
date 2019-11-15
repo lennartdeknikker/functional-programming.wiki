@@ -16,5 +16,5 @@
 [Cleanup Extent Script]: https://github.com/lennartdeknikker/functional-programming/wiki/Data-Cleanup-Process
 [Course Log]: https://github.com/lennartdeknikker/functional-programming/wiki/Course-log
 [About Functional Programming]: https://github.com/lennartdeknikker/functional-programming/wiki/About-functional-programming-in-JavaScript
-[Working With D3]: https://github.com/lennartdeknikker/functional-programming/wiki/On-working-with-D3
+[Working With D3]: https://github.com/lennartdeknikker/functional-programming/wiki/Working-with-D3
 [Building the Visualisation]: https://github.com/lennartdeknikker/functional-programming/wiki/Building-the-Visualisation
