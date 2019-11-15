@@ -1,5 +1,6 @@
 # Documentation
 * [Introduction][home]
+* [Course Log][Course Log]
 ## Project Info
 * [Concept][concept]
 * [Data and SPARQL queries][Data and SPARQL queries]
@@ -8,7 +9,6 @@
 ## Reflection
 * [About Functional Programming][About Functional Programming]
 * [Working with D3][Working with D3]
-* [Course Log][Course Log]
 
 [home]: https://github.com/lennartdeknikker/functional-programming/wiki
 [concept]: https://github.com/lennartdeknikker/functional-programming/wiki/Concept
