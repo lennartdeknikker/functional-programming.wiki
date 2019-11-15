@@ -1,10 +1,9 @@
 # Documentation
-* [Home][home]
-## Data cleanup
-* [Data Cleanup][Cleanup Extent Script]
+* [Introduction][home]
 ## Project Info
 * [Concept][concept]
 * [Data and SPARQL queries][Data and SPARQL queries]
+* [Data Cleanup][Cleanup Extent Script]
 * [Building the Visualisation][Building the Visualisation]
 ## Reflection
 * [About Functional Programming][About Functional Programming]
