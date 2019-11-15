@@ -13,7 +13,7 @@
 [introduction]: https://github.com/lennartdeknikker/functional-programming/wiki/Introduction
 [concept]: https://github.com/lennartdeknikker/functional-programming/wiki/Concept
 [Data and SPARQL queries]: https://github.com/lennartdeknikker/functional-programming/wiki/Used-Data-and-SPARQL-Queries
-[Cleanup Extent Script]: https://github.com/lennartdeknikker/functional-programming/wiki/cleanup-extent-script
+[Cleanup Extent Script]: https://github.com/lennartdeknikker/functional-programming/wiki/Data-Cleanup-Process
 [Course Log]: https://github.com/lennartdeknikker/functional-programming/wiki/Course-log
 [About Functional Programming]: https://github.com/lennartdeknikker/functional-programming/wiki/About-functional-programming-in-JavaScript
 [Working With D3]: https://github.com/lennartdeknikker/functional-programming/wiki/On-working-with-D3
