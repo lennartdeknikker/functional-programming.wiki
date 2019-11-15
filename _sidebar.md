@@ -1,6 +1,5 @@
 # Documentation
 * [Home][home]
-* [Course Log][Course Log]
 ## Data cleanup
 * [Data Cleanup][Cleanup Extent Script]
 ## Project Info
@@ -10,6 +9,7 @@
 ## Reflection
 * [About Functional Programming][About Functional Programming]
 * [Working with D3][Working with D3]
+* [Course Log][Course Log]
 
 [home]: https://github.com/lennartdeknikker/functional-programming/wiki
 [concept]: https://github.com/lennartdeknikker/functional-programming/wiki/Concept
