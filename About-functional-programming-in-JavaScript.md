@@ -1,3 +1,4 @@
+# What is functional programming?
 In his article 'Master the JavaScript Interview: What is Functional Programming?', Eric Elliott gives us the following definition on functional programming:
 
 > *Functional programming* (often abbreviated FP) is the process of building software by composing **pure functions**, avoiding **shared state**, **mutable data**, and **side-effects**. Functional programming is **declarative **rather than **imperative**, and application state flows through pure functions. Contrast with object oriented programming, where application state is usually shared and colocated with methods in objects. (1)
@@ -32,7 +33,7 @@ Zachary Shute gives a lot of in depth information on JavaScript in his book Adva
 ## declarative vs imperative
 > To frame the discussion, imperative code is where you explicitly spell out each step of how you want something done, whereas with declarative code you merely say what it is that you want done. In modern JavaScript, that most often boils down to preferring some of the late-model methods of Array and Object over loops with bodies that do a lot of comparison and state-keeping. Even though those newfangled methods may be doing the comparison and state-keeping themselves, it is hidden from view and you are left, generally speaking, with code that declares what it wants rather being imperative about just how to achieve it. (8)
 
-# Sources
+### Sources
 1. Elliott, E. (2017, January 4). _Master the JavaScript Interview: What is Functional Programming?_ Retrieved November 7, 2019, from https://medium.com/javascript-scene/master-the-javascript-interview-what-is-functional-programming-7f218c68b3a0
 2. Kenneth, R. (2018, April 26). _JavaScript is Object oriented or Functional programming language?_ Retrieved November 7, 2019, from https://www.quora.com/JavaScript-is-Object-oriented-or-Functional-programming-language
 3. Techopedia. (2019). _What is Object-Oriented Programming (OOP)? - Definition from Techopedia_. Retrieved November 7, 2019, from https://www.techopedia.com/definition/3235/object-oriented-programming-oop
@@ -41,3 +42,12 @@ Zachary Shute gives a lot of in depth information on JavaScript in his book Adva
 6. McCormick, B. (2016). _What are mutable and immutable data structures?_. Retrieved November 8, 2019, from https://benmccormick.org/2016/06/04/what-are-mutable-and-immutable-data-structures-2
 7. Shute, Z. (2019). _Functional programming_. In Advanced JavaScript: Speed up web development with the powerful features and benefits of JavaScript. Birmingham, England: Packt Publishing.
 8. Hall, C. (2019, February 11). _Imperative vs Declarative JavaScript_. Retrieved November 8, 2019, from https://codeburst.io/imperative-vs-declarative-javascript-8b5e45a602dd
+
+# My experiences with functional programming
+Along the way I tried to make my scripts more and more functional. At first it was hard to change old habits, like using variables across scopes. When I got the hang of it though, it became more natural to write functions in the right way. I found out it made my code much more comprehensible, but also easier to recycle. It became easy to see what functions worked similarly and how to make the code more efficient. I have not split up my code in different modules yet, but it became more clear to me how that would work and why functional programming would benefit modularity.
+
+## Code example
+This is a simple example used in my script that cleans the extent data. It's pure since the only variable it changes is the one it's called on. Therefore there are no side effects and no changes in mutable or shared states either.
+```
+const removeTextBetweenBrackets = x => x.replace(/ *\([^)]*\) */g, '');
+```
